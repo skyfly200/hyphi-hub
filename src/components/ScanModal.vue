@@ -30,14 +30,14 @@
           <div class="scan-status-msg" :class="scanning ? 'scanning' : ''">
             <div class="scan-icon">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M12 2l4 4-4 4V2zM12 14l4 4-4 4v-8zM4 7l4 5-4 5M20 7l-4 5 4 5"/>
+                <path d="M8 2H2v6M16 2h6v6M8 22H2v-6M16 22h6v-6M12 7a5 5 0 100 10 5 5 0 000-10z"/>
               </svg>
             </div>
             <p id="scan-status-text">{{ bleStatusText }}</p>
           </div>
 
           <div v-if="!bleSupported" class="ble-unsupported">
-            <p>Web Bluetooth is not available in this browser.</p>
+            <p>This browser cannot connect to your lights.</p>
             <p class="ble-hint">Use Chrome or Edge on Android/Desktop, or enable <code>chrome://flags/#enable-experimental-web-platform-features</code></p>
             <button class="scan-btn demo-btn" @click="addMockDevice">LOAD DEMO DEVICE</button>
           </div>
@@ -117,15 +117,15 @@ const nfcSupported  = 'NDEFReader' in window
 const cameraSupported = !!(navigator.mediaDevices?.getUserMedia)
 
 const subText = computed(() => ({
-  ble: 'Scan for nearby BLE devices',
+  ble: 'Scan for nearby lights',
   qr:  'Scan the QR code on your device',
   nfc: 'Hold near an NFC-enabled device',
 }[activeMethod.value]))
 
 const methods = [
   {
-    id: 'ble', label: 'BLE', available: true,
-    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l4 4-4 4V2zM12 14l4 4-4 4v-8zM4 7l4 5-4 5"/></svg>'
+    id: 'ble', label: 'NEARBY', available: true,
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2H2v6M16 2h6v6M8 22H2v-6M16 22h6v-6M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>'
   },
   {
     id: 'qr', label: 'QR CODE', available: cameraSupported,
@@ -179,7 +179,7 @@ async function startNFC() {
 function startQRScan() {
   // Real QR scanning requires a library like jsQR + getUserMedia
   // For now, open BLE picker as fallback after QR decode
-  qrHint.value = 'QR scanning requires camera — launching BLE picker…'
+  qrHint.value = 'QR scanning requires camera — opening the device picker…'
   scanningQR.value = true
   setTimeout(() => {
     scanningQR.value = false

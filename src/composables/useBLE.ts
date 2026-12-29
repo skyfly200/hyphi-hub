@@ -35,6 +35,18 @@ import type {
 export const bleSupported: boolean =
   typeof navigator !== 'undefined' && !!navigator.bluetooth
 
+// ── Plain error wording ───────────────────────────────────────────────────
+/**
+ * Browser errors often name the radio technology. The app shows error messages
+ * to the user, so swap those for plain wording. The original stays in the console.
+ */
+function toPlainError(err: unknown): Error {
+  const e = err as Error
+  if (!/bluetooth|gatt|\bble\b/i.test(e.message)) return e
+  console.warn('[BLE] browser error:', err)
+  return new Error('Could not reach the light. Check that it is on and close by, then try again.')
+}
+
 // ── Notification listener bookkeeping ────────────────────────────────────
 type NotifyHandler = (event: Event & { target: BluetoothRemoteGATTCharacteristic }) => void
 
@@ -97,7 +109,7 @@ export class DeviceHandle implements IDeviceHandle {
       console.log(`[BLE] write "${key}" ✓`)
     } catch (err) {
       console.error(`[BLE] write "${key}" failed:`, err)
-      throw err
+      throw toPlainError(err)
     }
   }
 
@@ -165,11 +177,11 @@ export async function requestBLEDevice(onLog?: LogFn): Promise<BluetoothDevice |
   const log: LogFn = onLog ?? (() => { /* noop */ })
 
   if (!bleSupported || !navigator.bluetooth) {
-    log('Web Bluetooth not supported in this browser', 'err')
-    throw new Error('Web Bluetooth not supported')
+    log('This browser cannot connect to your lights', 'err')
+    throw new Error('This browser cannot connect to your lights')
   }
 
-  log('Opening browser BLE scan picker…', 'info')
+  log('Opening device picker…', 'info')
   try {
     return await navigator.bluetooth.requestDevice({
       filters: [
@@ -188,8 +200,8 @@ export async function requestBLEDevice(onLog?: LogFn): Promise<BluetoothDevice |
       ],
     })
   } catch (err) {
-    const e = err as DOMException
-    if (e.name === 'NotFoundError') { log('Scan cancelled', 'info'); return null }
+    if ((err as DOMException).name === 'NotFoundError') { log('Scan cancelled', 'info'); return null }
+    const e = toPlainError(err)
     log(`Scan failed: ${e.message}`, 'err')
     throw e
   }
@@ -212,16 +224,16 @@ export async function connectGATT(bleDevice: BluetoothDevice, onLog?: LogFn): Pr
   log(`Found: ${bleDevice.name ?? bleDevice.id}`, 'ok')
 
   // 2. GATT connect
-  log('Connecting to GATT server…', 'info')
+  log('Connecting to device…', 'info')
   let server: BluetoothRemoteGATTServer
   try {
     server = await bleDevice.gatt!.connect()
   } catch (err) {
-    const e = err as DOMException
-    log(`GATT connect failed: ${e.message}`, 'err')
+    const e = toPlainError(err)
+    log(`Connection failed: ${e.message}`, 'err')
     throw e
   }
-  log('GATT connected', 'ok')
+  log('Device connected', 'ok')
 
   // 3. Discover services (parallel)
   log('Discovering services…', 'info')
@@ -413,7 +425,7 @@ export async function connectGATT(bleDevice: BluetoothDevice, onLog?: LogFn): Pr
 
 export async function reconnectDevice(handle: DeviceHandle, onLog?: LogFn): Promise<void> {
   const log: LogFn = onLog ?? (() => { /* noop */ })
-  if (!handle.bleDevice) throw new Error('No BLE device reference')
+  if (!handle.bleDevice) throw new Error('No device to reconnect to')
   log(`Reconnecting to ${handle.bleDevice.name ?? 'device'}…`, 'info')
   try {
     await handle.bleDevice.gatt!.connect()
@@ -421,7 +433,7 @@ export async function reconnectDevice(handle: DeviceHandle, onLog?: LogFn): Prom
     handle.state.connected = true
     handle.syncTime().catch(() => { /* non-fatal */ })
   } catch (err) {
-    const e = err as Error
+    const e = toPlainError(err)
     log(`Reconnect failed: ${e.message}`, 'err')
     throw e
   }
