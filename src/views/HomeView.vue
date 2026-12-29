@@ -55,7 +55,7 @@
         </svg>
         <div class="logo-text">
           HYPHI HUB
-          <span>BLE LIGHT CONTROL</span>
+          <span>LIGHT CONTROL</span>
         </div>
       </div>
       <div class="header-right">
@@ -83,7 +83,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2"><path d="M8 2H2v6M16 2h6v6M8 22H2v-6M16 22h6v-6M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
         <div>
           <div class="mobile-menu-row-label">SCAN DEVICES</div>
-          <div class="mobile-menu-row-sub">Find nearby BLE lights</div>
+          <div class="mobile-menu-row-sub">Find nearby lights</div>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;">
@@ -333,7 +333,7 @@
         <div class="log-accordion" :class="{ open: logOpen }">
           <button class="log-toggle" @click="logOpen = !logOpen">
             <span style="display:flex;align-items:center;gap:10px;">
-              BLE LOG <span class="log-count">{{ store.globalLogs.length }}</span>
+              ACTIVITY LOG <span class="log-count">{{ store.globalLogs.length }}</span>
             </span>
             <svg class="log-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
           </button>

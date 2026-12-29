@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0a0f">
-<title>Hyphi Hub — BLE Light Control</title>
+<title>Hyphi Hub — Light Control</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
@@ -1629,7 +1629,7 @@
     </svg>
     <div class="logo-text">
       HYPHI HUB
-      <span>BLE LIGHT CONTROL</span>
+      <span>LIGHT CONTROL</span>
     </div>
   </div>
   <div class="header-right">
@@ -1835,7 +1835,7 @@
     <div id="log-accordion">
       <button id="log-toggle" onclick="toggleLog()">
         <span class="log-toggle-left">
-          BLE LOG
+          ACTIVITY LOG
           <span class="log-count" id="log-count">0</span>
         </span>
         <svg class="log-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1909,11 +1909,11 @@ const deviceState = {};
 
 // ── MOCK BLE DEVICES ────────────────────────────────────────────────────────
 const MOCK_NEARBY = [
-  { id: 'ble-a1b2-c3d4-e5f6', name: 'Desk Strip',   rssi: -42, type: 'LED Strip',    hasBattery: false, hasAudio: true,  ledCount: 144, voltage: 5,  fixtureUri: null },
-  { id: 'ble-f6e5-d4c3-b2a1', name: 'Shelf Ring',   rssi: -61, type: 'LED Ring',     hasBattery: true,  hasAudio: false, ledCount: 60,  voltage: 5,  batteryMah: 2000, fixtureUri: null },
-  { id: 'ble-1122-3344-5566', name: 'Bias Light',   rssi: -55, type: 'LED Strip',    hasBattery: false, hasAudio: true,  ledCount: 90,  voltage: 5,  fixtureUri: 'https://bleam.local/fixture/bias-light.json' },
-  { id: 'ble-aabb-ccdd-eeff', name: 'Cabinet Glow', rssi: -78, type: 'LED Diffuser', hasBattery: true,  hasAudio: false, ledCount: 30,  voltage: 12, batteryMah: 1200, fixtureUri: 'https://bleam.local/fixture/cabinet-glow.json' },
-  { id: 'ble-9911-2233-4455', name: 'Moon Orb', rssi: -50, type: 'PHI ORB', hasBattery: true, hasAudio: false, ledCount: 30, voltage: 5, batteryMah: 1500, fixtureUri: null, modelUri: 'builtin:phi-orb' },
+  { id: 'demo-a1b2-c3d4-e5f6', name: 'Desk Strip',   rssi: -42, type: 'LED Strip',    hasBattery: false, hasAudio: true,  ledCount: 144, voltage: 5,  fixtureUri: null },
+  { id: 'demo-f6e5-d4c3-b2a1', name: 'Shelf Ring',   rssi: -61, type: 'LED Ring',     hasBattery: true,  hasAudio: false, ledCount: 60,  voltage: 5,  batteryMah: 2000, fixtureUri: null },
+  { id: 'demo-1122-3344-5566', name: 'Bias Light',   rssi: -55, type: 'LED Strip',    hasBattery: false, hasAudio: true,  ledCount: 90,  voltage: 5,  fixtureUri: 'https://bleam.local/fixture/bias-light.json' },
+  { id: 'demo-aabb-ccdd-eeff', name: 'Cabinet Glow', rssi: -78, type: 'LED Diffuser', hasBattery: true,  hasAudio: false, ledCount: 30,  voltage: 12, batteryMah: 1200, fixtureUri: 'https://bleam.local/fixture/cabinet-glow.json' },
+  { id: 'demo-9911-2233-4455', name: 'Moon Orb', rssi: -50, type: 'PHI ORB', hasBattery: true, hasAudio: false, ledCount: 30, voltage: 5, batteryMah: 1500, fixtureUri: null, modelUri: 'builtin:phi-orb' },
 ];
 
 // ── HELPERS ────────────────────────────────────────────────────────────────
@@ -1957,8 +1957,8 @@ function openScanModal() {
       <!-- Method tabs -->
       <div class="scan-method-tabs">
         <button class="scan-method-tab active" data-method="ble" onclick="switchScanMethod('ble',this)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l4 4-4 4V2zM12 14l4 4-4 4v-8zM4 7l4 5-4 5"/></svg>
-          BLE SCAN
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2H2v6M16 2h6v6M8 22H2v-6M16 22h6v-6M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
+          NEARBY
         </button>
         <button class="scan-method-tab" data-method="qr" onclick="switchScanMethod('qr',this)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="19" y="14" width="2" height="2"/><rect x="14" y="19" width="2" height="2"/><rect x="19" y="19" width="2" height="2"/></svg>
@@ -2043,7 +2043,7 @@ function switchScanMethod(method, btn) {
     const p = document.getElementById(`scan-panel-${m}`);
     if (p) p.style.display = m === method ? '' : 'none';
   });
-  const subs = { ble: 'Looking for BLE lighting devices nearby…', qr: 'Scan the QR code on your device', nfc: 'Hold near an NFC-enabled device' };
+  const subs = { ble: 'Looking for lights nearby…', qr: 'Scan the QR code on your device', nfc: 'Hold near an NFC-enabled device' };
   document.getElementById('scan-modal-sub').textContent = subs[method];
 }
 
@@ -2139,7 +2139,7 @@ async function mockConnect(id) {
   await delay(900);
 
   // Simulate GATT handshake log steps
-  log(`Discovering GATT services…`, 'info');
+  log(`Discovering services…`, 'info');
   await delay(400);
   log(`Service found: LED_CONTROL`, 'ok');
   await delay(300);
@@ -4092,7 +4092,7 @@ function drawCustomFixture(ctx, W, H, leds) {
     ctx.textAlign = 'center';
     ctx.fillText('No fixture definition — device did not provide a URI', W / 2, H / 2 - 8);
     ctx.fillStyle = 'rgba(255,255,255,0.06)';
-    ctx.fillText('Fixture JSON is read from the device over BLE on connect', W / 2, H / 2 + 10);
+    ctx.fillText('Fixture JSON is read from the device on connect', W / 2, H / 2 + 10);
     ctx.textAlign = 'left';
     return;
   }

@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: 'Hyphi Hub',
         short_name: 'Hyphi Hub',
-        description: 'BLE LED controller for Hyphi lighting devices',
+        description: 'Light controller for Hyphi devices',
         theme_color: '#0a0a0f',
         background_color: '#0a0a0f',
         display: 'standalone',
