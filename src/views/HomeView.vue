@@ -352,7 +352,7 @@
         <div class="no-device-inner">
           <div class="no-device-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2L8 6l4 4-4 4 4 4M12 2l4 4-4 4 4 4-4 4"/></svg></div>
           <div class="no-device-msg">No device selected</div>
-          <div class="no-device-sub">Scan for a device to get started</div>
+          <div class="no-device-sub">Turn your light on, then scan for it.</div>
           <button class="btn-scan pulse-glow" style="margin-top:8px;" @click="openScan">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M8 2H2v6M16 2h6v6M8 22H2v-6M16 22h6v-6M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
             SCAN FOR DEVICES
@@ -435,8 +435,8 @@
   <a v-if="mockupBannerVisible && store.connectedCount === 0" class="mockup-banner" href="/HyphiHub.html" target="_blank">
     <span class="mockup-banner-icon">✦</span>
     <div class="mockup-banner-text">
-      <span class="mockup-banner-title">No Device? No Problem!</span>
-      <span class="mockup-banner-sub">Try the experience →</span>
+      <span class="mockup-banner-title">No light yet?</span>
+      <span class="mockup-banner-sub">Try the demo →</span>
     </div>
     <button class="mockup-banner-close" @click.prevent="mockupBannerVisible = false">✕</button>
   </a>
